@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professor Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>📚 Prof Dashboard</h2>
+            </div>
+            
+            <!-- Professor Profile Card -->
+            <div class="professor-profile">
+                <img src="C:\Users\DELL\Desktop\Copilot DEMO\skj.jpeg" alt="Professor Profile" class="prof-photo">
+                <div class="prof-info">
+                    <h3>Dr. Sherin K James</h3>
+                    <p>Computer Science</p>
+                    <span class="prof-email">📧 sherinkjames94@gmail.com</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#classes" class="nav-item" data-section="classes">
+                    <span class="icon">📖</span>
+                    <span>My Classes</span>
+                </a>
+                <a href="#students" class="nav-item" data-section="students">
+                    <span class="icon">👥</span>
+                    <span>Students</span>
+                </a>
+                <a href="#grades" class="nav-item" data-section="grades">
+                    <span class="icon">📝</span>
+                    <span>Grades</span>
+                </a>
+                <a href="#assignments" class="nav-item" data-section="assignments">
+                    <span class="icon">✅</span>
+                    <span>Assignments</span>
+                </a>
+                <a href="#announcements" class="nav-item" data-section="announcements">
+                    <span class="icon">📢</span>
+                    <span>Announcements</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="logout-btn">🚪 Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <h1>Welcome, Sherin K James!</h1>
+                </div>
+                <div class="header-right">
+                    <input type="search" placeholder="Search..." class="search-box">
+                    <div class="user-profile">
+                        <span>Dr. Sherin K James</span>
+                        <img src="skj.jpeg" alt="Profile">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="section active">
+                    <div class="section-header">
+                        <h2>Dashboard Overview</h2>
+                        <p>Track your classes and student progress</p>
+                    </div>
+
+                    <!-- Professor Profile Card -->
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <img src="skj.jpeg" alt="Professor Profile" class="profile-photo-large">
+                            <div class="profile-details">
+                                <h2>Dr. Sherin K James</h2>
+                                <p class="dept">Department of Computer Science</p>
+                                <p class="title">Associate Professor | PhD in Computer Science</p>
+                                <div class="contact-info">
+                                    <span>📧 sherin@university.edu</span>
+                                    <span>📱 +1 (555) 123-4567</span>
+                                    <span>🏢 Room 305, Computer Science Building</span>
+                                </div>
+                                <div class="prof-stats">
+                                    <div class="prof-stat">
+                                        <span class="stat-val">12</span>
+                                        <span class="stat-name">Years Experience</span>
+                                    </div>
+                                    <div class="prof-stat">
+                                        <span class="stat-val">500+</span>
+                                        <span class="stat-name">Students Taught</span>
+                                    </div>
+                                    <div class="prof-stat">
+                                        <span class="stat-val">25</span>
+                                        <span class="stat-name">Publications</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-small" onclick="openModal('editProfile')">✏️ Edit Profile</button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📚</div>
+                            <div class="stat-content">
+                                <div class="stat-number">5</div>
+                                <div class="stat-label">Total Classes</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-content">
+                                <div class="stat-number">142</div>
+                                <div class="stat-label">Total Students</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📝</div>
+                            <div class="stat-content">
+                                <div class="stat-number">12</div>
+                                <div class="stat-label">Pending Submissions</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <div class="stat-number">87%</div>
+                                <div class="stat-label">Avg Attendance</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="openModal('addClass')">+ Add New Class</button>
+                            <button class="btn btn-secondary" onclick="openModal('addAnnouncement')">📢 New Announcement</button>
+                            <button class="btn btn-secondary" onclick="openModal('uploadGrades')">📤 Upload Grades</button>
+                            <button class="btn btn-secondary" onclick="openModal('createAssignment')">📝 Create Assignment</button>
+                        </div>
+                    </div>
+
+                    <!-- Classes Overview -->
+                    <div class="classes-overview">
+                        <h3>Your Classes</h3>
+                        <div class="class-cards-grid">
+                            <div class="class-card">
+                                <div class="class-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                    <h4>Data Structures</h4>
+                                    <span class="class-code">CS 201</span>
+                                </div>
+                                <div class="class-body">
+                                    <p>📍 Room 301 | Mon, Wed, Fri 10:00 AM</p>
+                                    <p>👥 45 Students</p>
+                                    <button class="btn btn-small">View Class</button>
+                                </div>
+                            </div>
+
+                            <div class="class-card">
+                                <div class="class-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                    <h4>Web Development</h4>
+                                    <span class="class-code">CS 350</span>
+                                </div>
+                                <div class="class-body">
+                                    <p>📍 Lab 102 | Tue, Thu 2:00 PM</p>
+                                    <p>👥 38 Students</p>
+                                    <button class="btn btn-small">View Class</button>
+                                </div>
+                            </div>
+
+                            <div class="class-card">
+                                <div class="class-header" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                    <h4>Database Systems</h4>
+                                    <span class="class-code">CS 300</span>
+                                </div>
+                                <div class="class-body">
+                                    <p>📍 Room 205 | Mon, Wed 1:00 PM</p>
+                                    <p>👥 52 Students</p>
+                                    <button class="btn btn-small">View Class</button>
+                                </div>
+                            </div>
+
+                            <div class="class-card">
+                                <div class="class-header" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                                    <h4>Algorithms</h4>
+                                    <span class="class-code">CS 210</span>
+                                </div>
+                                <div class="class-body">
+                                    <p>📍 Room 401 | Tue, Thu 11:00 AM</p>
+                                    <p>👥 40 Students</p>
+                                    <button class="btn btn-small">View Class</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <span class="activity-time">2 hours ago</span>
+                                <span class="activity-text">Sarah submitted Assignment 3 for CS 201</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-time">5 hours ago</span>
+                                <span class="activity-text">You graded Midterm Exam for Web Development</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-time">1 day ago</span>
+                                <span class="activity-text">New class registration: 3 students joined CS 350</span>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-time">2 days ago</span>
+                                <span class="activity-text">Grade report generated for Database Systems</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- My Classes Section -->
+                <section id="classes" class="section">
+                    <div class="section-header">
+                        <h2>My Classes</h2>
+                        <button class="btn btn-primary" onclick="openModal('addClass')">+ Add Class</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Class Code</th>
+                                    <th>Class Name</th>
+                                    <th>Time</th>
+                                    <th>Location</th>
+                                    <th>Students</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>CS 201</td>
+                                    <td>Data Structures</td>
+                                    <td>Mon, Wed, Fri 10:00 AM</td>
+                                    <td>Room 301</td>
+                                    <td>45</td>
+                                    <td>
+                                        <button class="btn btn-small">Edit</button>
+                                        <button class="btn btn-small btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>CS 350</td>
+                                    <td>Web Development</td>
+                                    <td>Tue, Thu 2:00 PM</td>
+                                    <td>Lab 102</td>
+                                    <td>38</td>
+                                    <td>
+                                        <button class="btn btn-small">Edit</button>
+                                        <button class="btn btn-small btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>CS 300</td>
+                                    <td>Database Systems</td>
+                                    <td>Mon, Wed 1:00 PM</td>
+                                    <td>Room 205</td>
+                                    <td>52</td>
+                                    <td>
+                                        <button class="btn btn-small">Edit</button>
+                                        <button class="btn btn-small btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Students Section -->
+                <section id="students" class="section">
+                    <div class="section-header">
+                        <h2>Students</h2>
+                        <input type="search" placeholder="Search students..." class="search-input">
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Class</th>
+                                    <th>Attendance</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>S001</td>
+                                    <td>John Smith</td>
+                                    <td>john.smith@university.edu</td>
+                                    <td>CS 201</td>
+                                    <td><span class="badge badge-success">95%</span></td>
+                                    <td>
+                                        <button class="btn btn-small">View</button>
+                                        <button class="btn btn-small">Grades</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>S002</td>
+                                    <td>Emily Davis</td>
+                                    <td>emily.davis@university.edu</td>
+                                    <td>CS 350</td>
+                                    <td><span class="badge badge-success">88%</span></td>
+                                    <td>
+                                        <button class="btn btn-small">View</button>
+                                        <button class="btn btn-small">Grades</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>S003</td>
+                                    <td>Michael Johnson</td>
+                                    <td>m.johnson@university.edu</td>
+                                    <td>CS 300</td>
+                                    <td><span class="badge badge-warning">72%</span></td>
+                                    <td>
+                                        <button class="btn btn-small">View</button>
+                                        <button class="btn btn-small">Grades</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>S004</td>
+                                    <td>Sarah Williams</td>
+                                    <td>sarah.w@university.edu</td>
+                                    <td>CS 201</td>
+                                    <td><span class="badge badge-success">92%</span></td>
+                                    <td>
+                                        <button class="btn btn-small">View</button>
+                                        <button class="btn btn-small">Grades</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Grades Section -->
+                <section id="grades" class="section">
+                    <div class="section-header">
+                        <h2>Grade Management</h2>
+                        <button class="btn btn-primary" onclick="openModal('uploadGrades')">📤 Upload Grades</button>
+                    </div>
+
+                    <div class="grade-container">
+                        <div class="grade-filters">
+                            <select class="filter-select">
+                                <option>Select Class</option>
+                                <option>CS 201 - Data Structures</option>
+                                <option>CS 350 - Web Development</option>
+                                <option>CS 300 - Database Systems</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Assignments</option>
+                                <option>Assignment 1</option>
+                                <option>Assignment 2</option>
+                                <option>Midterm Exam</option>
+                            </select>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Assignment</th>
+                                        <th>Grade</th>
+                                        <th>Percentage</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Smith</td>
+                                        <td>Assignment 1</td>
+                                        <td>85/100</td>
+                                        <td>85%</td>
+                                        <td><span class="badge badge-success">Graded</span></td>
+                                        <td><button class="btn btn-small">Edit</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Emily Davis</td>
+                                        <td>Assignment 1</td>
+                                        <td>90/100</td>
+                                        <td>90%</td>
+                                        <td><span class="badge badge-success">Graded</span></td>
+                                        <td><button class="btn btn-small">Edit</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Michael Johnson</td>
+                                        <td>Assignment 1</td>
+                                        <td>--</td>
+                                        <td>--</td>
+                                        <td><span class="badge badge-warning">Pending</span></td>
+                                        <td><button class="btn btn-small">Grade</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Assignments Section -->
+                <section id="assignments" class="section">
+                    <div class="section-header">
+                        <h2>Assignments</h2>
+                        <button class="btn btn-primary" onclick="openModal('createAssignment')">📝 Create Assignment</button>
+                    </div>
+
+                    <div class="assignments-list">
+                        <div class="assignment-item">
+                            <div class="assignment-header">
+                                <h4>Assignment 1: Variables & Data Types</h4>
+                                <span class="badge badge-info">CS 201</span>
+                            </div>
+                            <p class="assignment-description">Learn about different data types and variable declaration in Python.</p>
+                            <div class="assignment-meta">
+                                <span>📅 Due: March 15, 2025</span>
+                                <span>📊 Submissions: 32/45</span>
+                                <span>⭐ Average: 82%</span>
+                            </div>
+                            <button class="btn btn-small">View Submissions</button>
+                        </div>
+
+                        <div class="assignment-item">
+                            <div class="assignment-header">
+                                <h4>Assignment 2: Functions & Loops</h4>
+                                <span class="badge badge-info">CS 201</span>
+                            </div>
+                            <p class="assignment-description">Create functions and use loops to solve programming problems.</p>
+                            <div class="assignment-meta">
+                                <span>📅 Due: March 22, 2025</span>
+                                <span>📊 Submissions: 28/45</span>
+                                <span>⭐ Average: 78%</span>
+                            </div>
+                            <button class="btn btn-small">View Submissions</button>
+                        </div>
+
+                        <div class="assignment-item">
+                            <div class="assignment-header">
+                                <h4>Project 1: Build a Website</h4>
+                                <span class="badge badge-info">CS 350</span>
+                            </div>
+                            <p class="assignment-description">Create a responsive website using HTML, CSS, and JavaScript.</p>
+                            <div class="assignment-meta">
+                                <span>📅 Due: April 5, 2025</span>
+                                <span>📊 Submissions: 15/38</span>
+                                <span>⭐ Average: 88%</span>
+                            </div>
+                            <button class="btn btn-small">View Submissions</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Announcements Section -->
+                <section id="announcements" class="section">
+                    <div class="section-header">
+                        <h2>Announcements</h2>
+                        <button class="btn btn-primary" onclick="openModal('addAnnouncement')">📢 New Announcement</button>
+                    </div>
+
+                    <div class="announcements-list">
+                        <div class="announcement-item">
+                            <div class="announcement-date">March 10, 2025</div>
+                            <h4>Class Rescheduled</h4>
+                            <p>Next Friday's CS 201 class will be held online due to the conference. Join via Zoom at 10:00 AM.</p>
+                            <span class="announcement-class">CS 201</span>
+                        </div>
+
+                        <div class="announcement-item">
+                            <div class="announcement-date">March 8, 2025</div>
+                            <h4>Midterm Exam Schedule</h4>
+                            <p>The midterm exam for all classes will be held from March 20-24. Check the schedule below.</p>
+                            <span class="announcement-class">All Classes</span>
+                        </div>
+
+                        <div class="announcement-item">
+                            <div class="announcement-date">March 5, 2025</div>
+                            <h4>Assignment 2 Released</h4>
+                            <p>Assignment 2 for CS 201 has been released. It covers functions and loops. Deadline is March 22.</p>
+                            <span class="announcement-class">CS 201</span>
+                        </div>
+
+                        <div class="announcement-item">
+                            <div class="announcement-date">March 1, 2025</div>
+                            <h4>Welcome to Spring Semester</h4>
+                            <p>Welcome to the Spring 2025 semester! I'm excited to work with all of you. Let's have a great semester!</p>
+                            <span class="announcement-class">All Classes</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Class Modal -->
+    <div id="addClass" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Class</h2>
+                <button class="close-btn" onclick="closeModal('addClass')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>Class Code</label>
+                        <input type="text" placeholder="e.g., CS 201" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Class Name</label>
+                        <input type="text" placeholder="e.g., Data Structures" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Schedule</label>
+                        <input type="text" placeholder="e.g., Mon, Wed, Fri 10:00 AM" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" placeholder="e.g., Room 301" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Capacity</label>
+                        <input type="number" placeholder="Number of students" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('addClass')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Class</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Announcement Modal -->
+    <div id="addAnnouncement" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>New Announcement</h2>
+                <button class="close-btn" onclick="closeModal('addAnnouncement')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>Select Class</label>
+                        <select required>
+                            <option>All Classes</option>
+                            <option>CS 201 - Data Structures</option>
+                            <option>CS 350 - Web Development</option>
+                            <option>CS 300 - Database Systems</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" placeholder="Announcement title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Write your announcement..." rows="5" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('addAnnouncement')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Post Announcement</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Grades Modal -->
+    <div id="uploadGrades" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Grades</h2>
+                <button class="close-btn" onclick="closeModal('uploadGrades')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>Select Class</label>
+                        <select required>
+                            <option>Select a class</option>
+                            <option>CS 201 - Data Structures</option>
+                            <option>CS 350 - Web Development</option>
+                            <option>CS 300 - Database Systems</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Assignment/Exam</label>
+                        <input type="text" placeholder="e.g., Assignment 1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload CSV File</label>
+                        <input type="file" accept=".csv" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('uploadGrades')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Upload Grades</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Assignment Modal -->
+    <div id="createAssignment" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Assignment</h2>
+                <button class="close-btn" onclick="closeModal('createAssignment')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>Select Class</label>
+                        <select required>
+                            <option>Select a class</option>
+                            <option>CS 201 - Data Structures</option>
+                            <option>CS 350 - Web Development</option>
+                            <option>CS 300 - Database Systems</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Assignment Title</label>
+                        <input type="text" placeholder="e.g., Assignment 3" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea placeholder="Assignment description..." rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Points</label>
+                        <input type="number" placeholder="100" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('createAssignment')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Assignment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfile" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <button class="close-btn" onclick="closeModal('editProfile')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>Profile Photo</label>
+                        <div class="photo-upload">
+                            <img id="profilePhotoPreview" src="skj.jpeg" alt="Profile">
+                            <input type="file" accept="image/*" onchange="previewPhoto(event)">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Dr. Sherin K James" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text" placeholder="Computer Science" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" placeholder="Associate Professor" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="sherin@university.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" placeholder="+1 (555) 123-4567" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Office Location</label>
+                        <input type="text" placeholder="Room 305, Computer Science Building" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Years of Experience</label>
+                        <input type="number" placeholder="12" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Bio</label>
+                        <textarea placeholder="Brief biography..." rows="4" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('editProfile')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
